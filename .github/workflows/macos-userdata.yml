@@ -51,7 +51,7 @@ concurrency:
   group: tb710fu-macos-userdata
   cancel-in-progress: false
 env:
-  DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+  DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
 defaults:
   run:
     shell: bash
@@ -204,7 +204,7 @@ jobs:
 
   userdata:
     if: ${{ inputs.build_root_image }}
-    runs-on: macos-26
+    runs-on: macos-15
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
