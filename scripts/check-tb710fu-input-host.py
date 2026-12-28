@@ -274,6 +274,20 @@ def check_probe_contract():
             'Tb710fuTrackpadPersonality' in text),
         # The old in-kernel wheel momentum must not duplicate the native stack
         # or the userland daemon.
+        # Screen gesture / touch partition / 6KRO paths and the 9-byte
+        # physical keyboard must both remain present (#70 regression guard).
+        'input_paths_restored': (
+            'void kbd_enqueue_item(const KbdInjectItem &item)' in text and
+            'void kbd_enqueue_6kro(uint8_t mods, const uint8_t keys[6])' in text and
+            'gKbdQueueLock = IOLockAlloc()' in text and
+            'create_hid_device("OPD2515 Touch Control"' in text and
+            'decodeKbdInjectReport(pkt, dec)' in text and
+            'opd2515_kbd::splitTrackpadTouchesForDirectRects(' in text and
+            'opd2515_touch::processGestureFrame(' in text and
+            'pogo_keyboard_submit(const uint8_t report[TB710FU_HID_KEYBOARD_BYTES],' in text and
+            'PogoKeySource source = PogoKeySource::Report' in text and
+            text.count('auto resetSession = [&]()') == 1 and
+            'gBuf->kbdSplit' in text),
     }
     failed = [name for name, passed in checks.items() if not passed]
     if failed:
